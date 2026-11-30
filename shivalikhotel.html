@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Shivalik Residency - Reservation System</title>
+  <style>
+    :root {
+      --primary: #142b5e;
+      --primary-light: #1e3f87;
+      --accent: #e68a00;
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --info-bg: #dbeafe;
+      --info-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Authentication Screen */
+    #auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f1f44 0%, #1c3d82 100%);
+      padding: 20px;
+    }
+
+    .auth-container {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 880px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .auth-left {
+      background: #13254c;
+      color: #fff;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-left h1 {
+      color: #f5b041;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .auth-left p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d1d5db;
+      margin-bottom: 24px;
+    }
+
+    .demo-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #f5b041;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .demo-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 7px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .demo-btn strong {
+      color: #ffffff;
+    }
+
+    .auth-right {
+      padding: 36px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .auth-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .demo-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Layout */
+    #app-screen {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      padding: 0 8px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand h2 {
+      color: #f5b041;
+      font-size: 19px;
+    }
+
+    .brand span {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .user-box {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .user-box .u-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 12px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      flex: 1;
+    }
+
+    .nav-item {
+      padding: 11px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-item.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background: #ffffff;
+      color: var(--text-main);
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .logout-btn:hover {
+      background: #f3f4f6;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      padding: 15px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar h1 {
+      font-size: 20px;
+      color: #111827;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-accent:hover {
+      background: #cc7a00;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .content-wrap {
+      padding: 24px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      padding: 18px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+    }
+
+    .kpi-card .k-title {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .kpi-card .k-val {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #111827;
+    }
+
+    /* Panel Container */
+    .panel {
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .panel-header h2 {
+      font-size: 17px;
+      color: #111827;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    .filter-bar select {
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    /* Rooms Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .room-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-top {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+    }
+
+    .room-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .room-num {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .room-cat {
+      font-size: 13px;
+      color: #dbeafe;
+      margin-bottom: 8px;
+    }
+
+    .room-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f5b041;
+    }
+
+    .room-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: #e5e7eb;
+    }
+
+    .room-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .amen-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .amen-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .amen-tag {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .room-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 12px;
+      gap: 6px;
+    }
+
+    /* Status Badges */
+    .badge {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .st-Available, .st-Checked-In {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .st-Pending, .st-Maintenance {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .st-Occupied, .st-Cancelled {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .st-Confirmed {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .st-Checked-Out {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    /* Action Buttons */
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-blue { background: var(--primary); color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-orange { background: #d97706; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #d1d5db; color: #374151; }
+
+    /* Progress Bars for Reports */
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      z-index: 2000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: opacity 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+      }
+      #app-screen {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION VIEW -->
+  <div id="auth-screen">
+    <div class="auth-container">
+      <div class="auth-left">
+        <div>
+          <h1>Hotel Shivalik Residency</h1>
+          <p>Front-Desk &amp; Guest Reservation Management Portal (CSE326 Project). Manage room bookings, guest check-ins, and occupancy reports.</p>
+          <div class="demo-label">Quick Demo Access (1-Click Login)</div>
+          <button class="demo-btn" onclick="quickLogin('admin@shivalik.in')">
+            <strong>Admin:</strong> Vikramaditya Rathore (Full CRUD &amp; Reports)
+          </button>
+          <button class="demo-btn" onclick="quickLogin('reception@shivalik.in')">
+            <strong>Receptionist:</strong> Simran Kaur (Check-In / Out &amp; Rooms)
+          </button>
+          <button class="demo-btn" onclick="quickLogin('guest@shivalik.in')">
+            <strong>Guest:</strong> Aarav Sharma (Book Room &amp; Track Status)
+          </button>
+        </div>
+        <div style="font-size: 12px; color: #9ca3af;">Shimla &bull; Chandigarh &bull; Delhi</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</div>
+          <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="e.g. admin@shivalik.in" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" value="123456" required />
+          </div>
+          <button type="submit" class="btn-primary">Login to Portal</button>
+          <p class="demo-note">Default demo password: <strong>123456</strong></p>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" placeholder="name@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="reg-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+          </div>
+          <div class="form-group">
+            <label>Account Role</label>
+            <select id="reg-role">
+              <option value="Guest">Guest</option>
+              <option value="Receptionist">Receptionist</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-pass" minlength="6" placeholder="Min 6 characters" required />
+          </div>
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION DASHBOARD -->
+  <div id="app-screen" class="hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Shivalik Residency</h2>
+        <span>Shimla &bull; Chandigarh &bull; Delhi</span>
+      </div>
+
+      <div class="user-box">
+        <div class="u-name" id="sidebar-user-name">User Name</div>
+        <span class="role-badge" id="sidebar-user-role">Role</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">Dashboard</li>
+        <li class="nav-item" data-view="rooms" onclick="navigate('rooms')">Rooms Management</li>
+        <li class="nav-item" data-view="bookings" onclick="navigate('bookings')">Bookings &amp; Check-In</li>
+        <li class="nav-item admin-only" data-view="users" onclick="navigate('users')">Users &amp; Staff</li>
+        <li class="nav-item admin-only" data-view="reports" onclick="navigate('reports')">Occupancy Reports</li>
+      </ul>
+
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1 id="page-heading">Dashboard Overview</h1>
+        <div class="topbar-actions">
+          <button class="btn-accent" onclick="openBookingModal()">+ Book a Room</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard">
+          <div class="kpi-grid" id="kpi-container"></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Recent Reservations Activity</h2>
+              <button class="btn-sm btn-blue" onclick="navigate('bookings')">View All Bookings</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Check-In / Out</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-recent-bookings"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ROOMS MANAGEMENT -->
+        <section id="view-rooms" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Rooms &amp; Tariff Directory</h2>
+              <button class="btn-dark admin-only" onclick="openRoomModal()">+ Add New Room</button>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" id="room-search" placeholder="Search by room number or amenity..." oninput="renderRooms()" />
+              <select id="room-cat-filter" onchange="renderRooms()">
+                <option value="All">All Room Categories</option>
+                <option value="Standard Non-AC">Standard Non-AC</option>
+                <option value="Deluxe AC">Deluxe AC</option>
+                <option value="Executive Suite">Executive Suite</option>
+                <option value="Family Cottage">Family Cottage</option>
+              </select>
+              <select id="room-status-filter" onchange="renderRooms()">
+                <option value="All">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Occupied">Occupied</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+
+            <div class="rooms-grid" id="rooms-grid-container"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: BOOKINGS & WORKFLOW -->
+        <section id="view-bookings" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Reservations &amp; Status Workflow</h2>
+              <button class="btn-dark" onclick="openBookingModal()">+ New Reservation</button>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" id="booking-search" placeholder="Search by Guest Name, Booking ID, or Room..." oninput="renderBookings()" />
+              <select id="booking-status-filter" onchange="renderBookings()">
+                <option value="All">All Booking Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Checked-In">Checked-In</option>
+                <option value="Checked-Out">Checked-Out</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Guest Details</th>
+                    <th>Room</th>
+                    <th>Stay Dates</th>
+                    <th>Total (₹)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: USERS & STAFF (ADMIN ONLY) -->
+        <section id="view-users" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Registered Users &amp; Staff Directory</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Phone</th>
+                    <th>Assigned Role</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REPORTS (ADMIN ONLY) -->
+        <section id="view-reports" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Occupancy &amp; Revenue Summary Report</h2>
+              <button class="btn-dark" onclick="exportCSV()">Download CSV Report</button>
+            </div>
+            <div id="report-bars-container"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOK A ROOM -->
+  <div id="booking-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Create Room Reservation</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label>Guest Full Name</label>
+          <input type="text" id="bk-guest-name" required />
+        </div>
+        <div class="form-group">
+          <label>Contact Phone</label>
+          <input type="tel" id="bk-guest-phone" pattern="[0-9]{10}" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="form-group">
+          <label>Select Available Room</label>
+          <select id="bk-room-select" onchange="calculateTotal()" required></select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Check-In Date</label>
+            <input type="date" id="bk-checkin" onchange="calculateTotal()" required />
+          </div>
+          <div class="form-group">
+            <label>Check-Out Date</label>
+            <input type="date" id="bk-checkout" onchange="calculateTotal()" required />
+          </div>
+        </div>
+        <div style="background: #f3f4f6; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 13.5px;">
+          Estimated Total (incl. 12% GST): <strong id="bk-total-preview">₹0</strong>
+        </div>
+        <button type="submit" class="btn-primary">Submit Booking Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ROOM -->
+  <div id="room-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="room-modal-title">Add New Room</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form onsubmit="saveRoom(event)">
+        <input type="hidden" id="rm-edit-id" />
+        <div class="form-group">
+          <label>Room Number</label>
+          <input type="text" id="rm-number" placeholder="e.g. 402" required />
+        </div>
+        <div class="form-group">
+          <label>Room Category</label>
+          <select id="rm-category">
+            <option value="Standard Non-AC">Standard Non-AC</option>
+            <option value="Deluxe AC">Deluxe AC</option>
+            <option value="Executive Suite">Executive Suite</option>
+            <option value="Family Cottage">Family Cottage</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tariff per Night (₹)</label>
+          <input type="number" id="rm-price" min="500" step="100" required />
+        </div>
+        <div class="form-group">
+          <label>Room Status</label>
+          <select id="rm-status">
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Amenities (comma separated)</label>
+          <input type="text" id="rm-amenities" placeholder="Free Wi-Fi, King Bed, Smart TV, Breakfast" required />
+        </div>
+        <button type="submit" class="btn-primary">Save Room Details</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    // Default Seed Data
+    const defaultUsers = [
+      { id: 'USR-01', name: 'Vikramaditya Rathore', email: 'admin@shivalik.in', phone: '9814011223', role: 'Admin', pass: '123456' },
+      { id: 'USR-02', name: 'Simran Kaur', email: 'reception@shivalik.in', phone: '9872044556', role: 'Receptionist', pass: '123456' },
+      { id: 'USR-03', name: 'Aarav Sharma', email: 'guest@shivalik.in', phone: '9876512345', role: 'Guest', pass: '123456' }
+    ];
+
+    const defaultRooms = [
+      { id: 'RM-101', number: '101', category: 'Standard Non-AC', price: 1800, status: 'Available', amenities: ['Free Wi-Fi', 'Double Bed', 'Hot Water', 'TV'] },
+      { id: 'RM-102', number: '102', category: 'Standard Non-AC', price: 2000, status: 'Occupied', amenities: ['Free Wi-Fi', 'Twin Beds', 'Valley View'] },
+      { id: 'RM-201', number: '201', category: 'Deluxe AC', price: 3500, status: 'Available', amenities: ['Split AC', 'King Bed', 'Breakfast Included', 'Smart TV'] },
+      { id: 'RM-202', number: '202', category: 'Deluxe AC', price: 3800, status: 'Available', amenities: ['Split AC', 'Balcony', 'Breakfast Included', 'Mini Fridge'] },
+      { id: 'RM-301', number: '301', category: 'Executive Suite', price: 6500, status: 'Occupied', amenities: ['Living Area', 'King Bed', 'Bathtub', 'All Meals'] },
+      { id: 'RM-302', number: '302', category: 'Executive Suite', price: 6800, status: 'Maintenance', amenities: ['Private Terrace', 'Heater', 'Room Service'] },
+      { id: 'RM-401', number: '401', category: 'Family Cottage', price: 9500, status: 'Available', amenities: ['2 Bedrooms', 'Lawn Access', 'Bonfire', 'Kitchenette'] }
+    ];
+
+    const defaultBookings = [
+      { id: 'BK-1001', guestName: 'Aarav Sharma', phone: '9876512345', email: 'guest@shivalik.in', roomId: 'RM-102', roomLabel: '#102 (Standard Non-AC)', checkIn: '2026-11-28', checkOut: '2026-12-01', nights: 3, total: 6720, status: 'Checked-In' },
+      { id: 'BK-1002', guestName: 'Priya Nair', phone: '9845098765', email: 'priya@example.com', roomId: 'RM-301', roomLabel: '#301 (Executive Suite)', checkIn: '2026-11-29', checkOut: '2026-12-01', nights: 2, total: 14560, status: 'Checked-In' },
+      { id: 'BK-1003', guestName: 'Aarav Sharma', phone: '9876512345', email: 'guest@shivalik.in', roomId: 'RM-201', roomLabel: '#201 (Deluxe AC)', checkIn: '2026-12-03', checkOut: '2026-12-05', nights: 2, total: 7840, status: 'Pending' },
+      { id: 'BK-1004', guestName: 'Kabir Malhotra', phone: '9911223344', email: 'kabir@example.com', roomId: 'RM-401', roomLabel: '#401 (Family Cottage)', checkIn: '2026-12-01', checkOut: '2026-12-03', nights: 2, total: 21280, status: 'Confirmed' },
+      { id: 'BK-1005', guestName: 'Rohan Verma', phone: '9822113344', email: 'rohan@example.com', roomId: 'RM-101', roomLabel: '#101 (Standard Non-AC)', checkIn: '2026-11-25', checkOut: '2026-11-27', nights: 2, total: 4032, status: 'Checked-Out' }
+    ];
+
+    // Load or Initialize State
+    let users = JSON.parse(localStorage.getItem('shivalik_users')) || defaultUsers;
+    let rooms = JSON.parse(localStorage.getItem('shivalik_rooms')) || defaultRooms;
+    let bookings = JSON.parse(localStorage.getItem('shivalik_bookings')) || defaultBookings;
+    let currentUser = JSON.parse(sessionStorage.getItem('shivalik_current_user')) || null;
+
+    function syncStorage() {
+      localStorage.setItem('shivalik_users', JSON.stringify(users));
+      localStorage.setItem('shivalik_rooms', JSON.stringify(rooms));
+      localStorage.setItem('shivalik_bookings', JSON.stringify(bookings));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Auth Handling
+    function switchAuthTab(tab) {
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+    }
+
+    function quickLogin(email) {
+      const user = users.find(u => u.email === email);
+      if (user) startSession(user);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.pass === pass);
+      if (!user) {
+        showToast('Invalid email or password.');
+        return;
+      }
+      startSession(user);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const pass = document.getElementById('reg-pass').value;
+
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showToast('Email is already registered.');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-0' + (users.length + 1),
+        name,
+        email,
+        phone,
+        role,
+        pass
+      };
+      users.push(newUser);
+      syncStorage();
+      showToast('Account created! Logging in...');
+      startSession(newUser);
+    }
+
+    function startSession(user) {
+      currentUser = user;
+      sessionStorage.setItem('shivalik_current_user', JSON.stringify(user));
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      document.getElementById('sidebar-user-name').textContent = user.name;
+      document.getElementById('sidebar-user-role').textContent = user.role;
+
+      // Apply Role Permissions
+      const isAdmin = user.role === 'Admin';
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      navigate('dashboard');
+    }
+
+    function logout() {
+      currentUser = null;
+      sessionStorage.removeItem('shivalik_current_user');
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    // Navigation
+    function navigate(view) {
+      const titles = {
+        dashboard: 'Dashboard Overview',
+        rooms: 'Rooms & Tariff Directory',
+        bookings: 'Reservations & Workflow',
+        users: 'Users & Staff Directory',
+        reports: 'Occupancy & Revenue Reports'
+      };
+      document.getElementById('page-heading').textContent = titles[view] || 'Dashboard';
+
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.view === view);
+      });
+
+      ['dashboard', 'rooms', 'bookings', 'users', 'reports'].forEach(sec => {
+        document.getElementById('view-' + sec).classList.toggle('hidden', sec !== view);
+      });
+
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'rooms') renderRooms();
+      if (view === 'bookings') renderBookings();
+      if (view === 'users') renderUsers();
+      if (view === 'reports') renderReports();
+    }
+
+    // Render Dashboard
+    function renderDashboard() {
+      const totalRooms = rooms.length;
+      const availableRooms = rooms.filter(r => r.status === 'Available').length;
+      const activeBookings = bookings.filter(b => b.status === 'Checked-In' || b.status === 'Confirmed').length;
+      const pendingCount = bookings.filter(b => b.status === 'Pending').length;
+      const revenue = bookings
+        .filter(b => b.status !== 'Cancelled')
+        .reduce((sum, b) => sum + b.total, 0);
+
+      document.getElementById('kpi-container').innerHTML = `
+        <div class="kpi-card">
+          <div class="k-title">Total Rooms</div>
+          <div class="k-val">${totalRooms}</div>
+        </div>
+        <div class="kpi-card" style="border-left-color:#16a34a;">
+          <div class="k-title">Available Now</div>
+          <div class="k-val">${availableRooms}</div>
+        </div>
+        <div class="kpi-card" style="border-left-color:#e68a00;">
+          <div class="k-title">Pending Approvals</div>
+          <div class="k-val">${pendingCount}</div>
+        </div>
+        <div class="kpi-card" style="border-left-color:#2563eb;">
+          <div class="k-title">Gross Revenue</div>
+          <div class="k-val">₹${revenue.toLocaleString('en-IN')}</div>
+        </div>
+      `;
+
+      const visibleBookings = currentUser.role === 'Guest'
+        ? bookings.filter(b => b.email === currentUser.email)
+        : bookings;
+
+      const tbody = document.getElementById('dash-recent-bookings');
+      tbody.innerHTML = visibleBookings.slice(0, 5).map(b => `
+        <tr>
+          <td><strong>${b.id}</strong></td>
+          <td>${b.guestName}</td>
+          <td>${b.roomLabel}</td>
+          <td>${b.checkIn} to ${b.checkOut}</td>
+          <td>₹${b.total.toLocaleString('en-IN')}</td>
+          <td><span class="badge st-${b.status}">${b.status}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">No reservations found.</td></tr>';
+    }
+
+    // Render Rooms
+    function renderRooms() {
+      const search = document.getElementById('room-search').value.toLowerCase();
+      const catFilter = document.getElementById('room-cat-filter').value;
+      const statusFilter = document.getElementById('room-status-filter').value;
+      const isAdmin = currentUser.role === 'Admin';
+
+      const filtered = rooms.filter(r => {
+        const matchText = r.number.toLowerCase().includes(search) || r.amenities.join(' ').toLowerCase().includes(search);
+        const matchCat = catFilter === 'All' || r.category === catFilter;
+        const matchStatus = statusFilter === 'All' || r.status === statusFilter;
+        return matchText && matchCat && matchStatus;
+      });
+
+      const container = document.getElementById('rooms-grid-container');
+      container.innerHTML = filtered.map(r => `
+        <div class="room-card">
+          <div class="room-top">
+            <div class="room-top-row">
+              <span class="room-num">Room #${r.number}</span>
+              <span class="badge st-${r.status}">${r.status}</span>
+            </div>
+            <div class="room-cat">${r.category}</div>
+            <div class="room-price">₹${r.price.toLocaleString('en-IN')} <span>/ night</span></div>
+          </div>
+          <div class="room-body">
+            <div>
+              <div class="amen-title">Included Amenities:</div>
+              <div class="amen-tags">
+                ${r.amenities.map(a => `<span class="amen-tag">${a}</span>`).join('')}
+              </div>
+            </div>
+            <div class="room-actions">
+              ${r.status === 'Available'
+                ? `<button class="btn-sm btn-blue" onclick="openBookingModal('${r.id}')">Book Room</button>`
+                : `<span style="font-size:12px; color:#6b7280;">Not Available</span>`
+              }
+              ${isAdmin ? `
+                <div>
+                  <button class="btn-sm btn-outline" onclick="openRoomModal('${r.id}')">Edit</button>
+                  <button class="btn-sm btn-red" onclick="deleteRoom('${r.id}')">Delete</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('') || '<p>No rooms match your filter criteria.</p>';
+    }
+
+    // Render Bookings & Workflow
+    function renderBookings() {
+      const search = document.getElementById('booking-search').value.toLowerCase();
+      const statusFilter = document.getElementById('booking-status-filter').value;
+      const isStaff = currentUser.role === 'Admin' || currentUser.role === 'Receptionist';
+
+      const visible = currentUser.role === 'Guest'
+        ? bookings.filter(b => b.email === currentUser.email)
+        : bookings;
+
+      const filtered = visible.filter(b => {
+        const matchText = b.guestName.toLowerCase().includes(search) ||
+                          b.id.toLowerCase().includes(search) ||
+                          b.roomLabel.toLowerCase().includes(search);
+        const matchSt = statusFilter === 'All' || b.status === statusFilter;
+        return matchText && matchSt;
+      });
+
+      const tbody = document.getElementById('bookings-table-body');
+      tbody.innerHTML = filtered.map(b => {
+        let actionBtns = '';
+        if (isStaff) {
+          if (b.status === 'Pending') {
+            actionBtns = `
+              <button class="btn-sm btn-blue" onclick="updateBookingStatus('${b.id}', 'Confirmed')">Approve</button>
+              <button class="btn-sm btn-red" onclick="updateBookingStatus('${b.id}', 'Cancelled')">Reject</button>
+            `;
+          } else if (b.status === 'Confirmed') {
+            actionBtns = `
+              <button class="btn-sm btn-green" onclick="updateBookingStatus('${b.id}', 'Checked-In')">Check-In</button>
+              <button class="btn-sm btn-outline" onclick="updateBookingStatus('${b.id}', 'Cancelled')">Cancel</button>
+            `;
+          } else if (b.status === 'Checked-In') {
+            actionBtns = `<button class="btn-sm btn-orange" onclick="updateBookingStatus('${b.id}', 'Checked-Out')">Check-Out</button>`;
+          } else {
+            actionBtns = `<span style="color:#9ca3af; font-size:12px;">Closed</span>`;
+          }
+        } else {
+          if (b.status === 'Pending' || b.status === 'Confirmed') {
+            actionBtns = `<button class="btn-sm btn-red" onclick="updateBookingStatus('${b.id}', 'Cancelled')">Cancel Request</button>`;
+          } else {
+            actionBtns = `<span style="color:#9ca3af; font-size:12px;">—</span>`;
+          }
+        }
+
+        return `
+          <tr>
+            <td><strong>${b.id}</strong></td>
+            <td><strong>${b.guestName}</strong><br><span style="font-size:12px; color:#6b7280;">${b.phone}</span></td>
+            <td>${b.roomLabel}</td>
+            <td>${b.checkIn} to ${b.checkOut} (${b.nights}N)</td>
+            <td><strong>₹${b.total.toLocaleString('en-IN')}</strong></td>
+            <td><span class="badge st-${b.status}">${b.status}</span></td>
+            <td>${actionBtns}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="7">No bookings found.</td></tr>';
+    }
+
+    function updateBookingStatus(bookingId, newStatus) {
+      const booking = bookings.find(b => b.id === bookingId);
+      if (!booking) return;
+
+      booking.status = newStatus;
+      const room = rooms.find(r => r.id === booking.roomId);
+
+      if (room) {
+        if (newStatus === 'Checked-In') room.status = 'Occupied';
+        if (newStatus === 'Checked-Out' || newStatus === 'Cancelled') room.status = 'Available';
+      }
+
+      syncStorage();
+      showToast(`Booking ${bookingId} updated to ${newStatus}`);
+      renderBookings();
+      renderDashboard();
+    }
+
+    // Booking Modal
+    function openBookingModal(preselectedRoomId = '') {
+      const select = document.getElementById('bk-room-select');
+      const availRooms = rooms.filter(r => r.status === 'Available');
+
+      if (availRooms.length === 0) {
+        showToast('No available rooms right now.');
+        return;
+      }
+
+      select.innerHTML = availRooms.map(r =>
+        `<option value="${r.id}" ${r.id === preselectedRoomId ? 'selected' : ''}>Room #${r.number} - ${r.category} (₹${r.price}/night)</option>`
+      ).join('');
+
+      if (currentUser.role === 'Guest') {
+        document.getElementById('bk-guest-name').value = currentUser.name;
+        document.getElementById('bk-guest-phone').value = currentUser.phone || '';
+      } else {
+        document.getElementById('bk-guest-name').value = '';
+        document.getElementById('bk-guest-phone').value = '';
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      document.getElementById('bk-checkin').value = today;
+      document.getElementById('bk-checkout').value = tomorrow;
+
+      calculateTotal();
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function calculateTotal() {
+      const roomId = document.getElementById('bk-room-select').value;
+      const room = rooms.find(r => r.id === roomId);
+      const d1 = new Date(document.getElementById('bk-checkin').value);
+      const d2 = new Date(document.getElementById('bk-checkout').value);
+
+      if (room && d2 > d1) {
+        const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+        const total = Math.round(nights * room.price * 1.12);
+        document.getElementById('bk-total-preview').textContent = `₹${total.toLocaleString('en-IN')} (${nights} night${nights > 1 ? 's' : ''})`;
+      } else {
+        document.getElementById('bk-total-preview').textContent = 'Select valid check-out date';
+      }
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const guestName = document.getElementById('bk-guest-name').value.trim();
+      const phone = document.getElementById('bk-guest-phone').value.trim();
+      const roomId = document.getElementById('bk-room-select').value;
+      const checkIn = document.getElementById('bk-checkin').value;
+      const checkOut = document.getElementById('bk-checkout').value;
+
+      const d1 = new Date(checkIn);
+      const d2 = new Date(checkOut);
+      if (d2 <= d1) {
+        showToast('Check-out date must be after check-in date.');
+        return;
+      }
+
+      const room = rooms.find(r => r.id === roomId);
+      const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      const total = Math.round(nights * room.price * 1.12);
+
+      const newBooking = {
+        id: 'BK-' + (1001 + bookings.length),
+        guestName,
+        phone,
+        email: currentUser.email,
+        roomId: room.id,
+        roomLabel: `#${room.number} (${room.category})`,
+        checkIn,
+        checkOut,
+        nights,
+        total,
+        status: currentUser.role === 'Guest' ? 'Pending' : 'Confirmed'
+      };
+
+      bookings.unshift(newBooking);
+      syncStorage();
+      closeModals();
+      showToast(`Reservation ${newBooking.id} created!`);
+      navigate('bookings');
+    }
+
+    // Room CRUD Modal (Admin)
+    function openRoomModal(roomId = '') {
+      document.getElementById('rm-edit-id').value = roomId;
+      if (roomId) {
+        const r = rooms.find(rm => rm.id === roomId);
+        document.getElementById('room-modal-title').textContent = 'Edit Room #' + r.number;
+        document.getElementById('rm-number').value = r.number;
+        document.getElementById('rm-category').value = r.category;
+        document.getElementById('rm-price').value = r.price;
+        document.getElementById('rm-status').value = r.status;
+        document.getElementById('rm-amenities').value = r.amenities.join(', ');
+      } else {
+        document.getElementById('room-modal-title').textContent = 'Add New Room';
+        document.getElementById('rm-number').value = '';
+        document.getElementById('rm-price').value = 2500;
+        document.getElementById('rm-status').value = 'Available';
+        document.getElementById('rm-amenities').value = 'Free Wi-Fi, AC, TV';
+      }
+      document.getElementById('room-modal').classList.remove('hidden');
+    }
+
+    function saveRoom(e) {
+      e.preventDefault();
+      const editId = document.getElementById('rm-edit-id').value;
+      const number = document.getElementById('rm-number').value.trim();
+      const category = document.getElementById('rm-category').value;
+      const price = Number(document.getElementById('rm-price').value);
+      const status = document.getElementById('rm-status').value;
+      const amenities = document.getElementById('rm-amenities').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      if (editId) {
+        const r = rooms.find(rm => rm.id === editId);
+        r.number = number;
+        r.category = category;
+        r.price = price;
+        r.status = status;
+        r.amenities = amenities;
+        showToast('Room updated successfully.');
+      } else {
+        rooms.push({
+          id: 'RM-' + number,
+          number,
+          category,
+          price,
+          status,
+          amenities
+        });
+        showToast('New room added.');
+      }
+
+      syncStorage();
+      closeModals();
+      renderRooms();
+    }
+
+    function deleteRoom(roomId) {
+      if (!confirm('Delete this room from inventory?')) return;
+      rooms = rooms.filter(r => r.id !== roomId);
+      syncStorage();
+      showToast('Room deleted.');
+      renderRooms();
+    }
+
+    // Users Directory (Admin)
+    function renderUsers() {
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${u.id}</strong></td>
+          <td>${u.name}</td>
+          <td>${u.email}</td>
+          <td>${u.phone || 'N/A'}</td>
+          <td><span class="badge st-Confirmed">${u.role}</span></td>
+          <td>
+            ${u.email !== currentUser.email
+              ? `<button class="btn-sm btn-red" onclick="deleteUser('${u.id}')">Remove</button>`
+              : '<span style="font-size:12px; color:#6b7280;">Current Session</span>'
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteUser(userId) {
+      users = users.filter(u => u.id !== userId);
+      syncStorage();
+      showToast('User removed.');
+      renderUsers();
+    }
+
+    // Reports & CSV Export (Admin)
+    function renderReports() {
+      const categories = ['Standard Non-AC', 'Deluxe AC', 'Executive Suite', 'Family Cottage'];
+      const container = document.getElementById('report-bars-container');
+
+      container.innerHTML = categories.map(cat => {
+        const catRooms = rooms.filter(r => r.category === cat);
+        const occupied = catRooms.filter(r => r.status === 'Occupied').length;
+        const pct = catRooms.length ? Math.round((occupied / catRooms.length) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${cat} (${occupied}/${catRooms.length} Occupied)</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const headers = ['Booking ID', 'Guest Name', 'Phone', 'Room', 'Check-In', 'Check-Out', 'Nights', 'Total INR', 'Status'];
+      const rows = bookings.map(b => [b.id, b.guestName, b.phone, b.roomLabel, b.checkIn, b.checkOut, b.nights, b.total, b.status]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].map(e => e.join(',')).join('\n');
+
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'Shivalik_Residency_Bookings_Report.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV Report downloaded.');
+    }
+
+    function closeModals() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.getElementById('room-modal').classList.add('hidden');
+    }
+
+    // Auto-restore session on reload
+    if (currentUser) {
+      startSession(currentUser);
+    }
+  </script>
+</body>
+</html>
